@@ -40,6 +40,13 @@ p, h1, h2, h3 { margin: 0; }
 .ph--green { background: linear-gradient(180deg, #7d9cbf 0%, #6f8f6b 50%, #2f4a33 100%); }
 .ph--dusk { background: linear-gradient(170deg, #3d4470 0%, #5a5d8c 50%, #2a2d4d 100%); }
 .ph--stone { background: linear-gradient(170deg, #cfcac2 0%, #a59f96 55%, #5d5953 100%); }
+.photo { background: #6b6b6b; }
+.photo::before { display: none; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-photo img { object-position: 50% 30%; }
+.hero-photo::after, .cta-photo::after { content: ""; position: absolute; inset: 0; }
+.hero-photo::after { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 32%, rgba(0,0,0,.6) 100%); }
+.cta-photo::after { background: rgba(0,0,0,.38); }
 .ph-note { position: absolute; left: 16px; top: 14px; z-index: 1; font-size: .75rem; font-weight: 500; opacity: .85; letter-spacing: 0; }
 
 /* Nav */
@@ -182,7 +189,7 @@ p, h1, h2, h3 { margin: 0; }
 
 <main id="top">
   <section class="hero" aria-labelledby="name">
-    <div class="ph" role="img" aria-label="Placeholder for full-bleed hero portrait of Nikolai Alho"><span class="ph-note">Photo · Hero portrait, full-bleed</span></div>
+    <div class="ph photo hero-photo"><img src="images/photos/profile.jpg" alt="Nikolai Alho in a cap, side profile" width="2400" height="1350" fetchpriority="high"></div>
     <div class="hero-inner wrap">
       <p class="intro"><b>Built on the pitch. Made beyond it.</b>Professional footballer, creative and entrepreneur based in Helsinki, exploring the space between sport, creativity and business.</p>
       <h1 class="name" id="name" data-fit>Nikolai Alho</h1>
@@ -195,10 +202,10 @@ p, h1, h2, h3 { margin: 0; }
       <div>
         <h2 class="lbl" id="about-lbl">Who I am</h2>
         <div class="fan" aria-hidden="true">
-          <div class="ph" style="left:40px;transform:rotate(-6deg) skewY(8deg)"></div>
-          <div class="ph ph--warm" style="left:70px;transform:rotate(-2deg) skewY(8deg)"></div>
-          <div class="ph ph--green" style="left:100px;transform:rotate(2deg) skewY(8deg)"></div>
-          <div class="ph ph--dusk" style="left:130px;transform:rotate(6deg) skewY(8deg)"></div>
+          <div class="ph" style="background:url(images/photos/finland-sm.jpg) center/cover;left:40px;transform:rotate(-6deg) skewY(8deg)"></div>
+          <div class="ph" style="background:url(images/photos/profile-sm.jpg) 55% center/cover;left:70px;transform:rotate(-2deg) skewY(8deg)"></div>
+          <div class="ph" style="background:url(images/photos/asteras-sm.jpg) 45% center/cover;left:100px;transform:rotate(2deg) skewY(8deg)"></div>
+          <div class="ph" style="background:url(images/photos/crouch-sm.jpg) center/cover;left:130px;transform:rotate(6deg) skewY(8deg)"></div>
         </div>
       </div>
       <div>
@@ -226,11 +233,11 @@ p, h1, h2, h3 { margin: 0; }
     </div>
     <div class="grid">
       <a class="card" href="#sports">
-        <div class="frame"><div class="ph " role="img" aria-label="Placeholder: HJK match photo"><span class="ph-note">Photo · HJK matchday</span></div></div>
-        <div class="cap"><span class="t">HJK Helsinki</span><span class="tags">Football<i>/</i>Captain<i>/</i>Home club</span></div>
+        <div class="frame"><div class="ph photo"><img src="images/photos/asteras.jpg" alt="Nikolai Alho in the number 17 shirt for Asteras Tripolis" width="1400" height="933" loading="lazy" decoding="async"></div></div>
+        <div class="cap"><span class="t">Asteras Tripolis</span><span class="tags">Greek Super League<i>/</i>2024 – 2026</span></div>
       </a>
       <a class="card" href="#sports">
-        <div class="frame"><div class="ph ph--dusk" role="img" aria-label="Placeholder: Finland national team photo"><span class="ph-note">Photo · Finland</span></div></div>
+        <div class="frame"><div class="ph photo"><img src="images/photos/finland.jpg" alt="Nikolai Alho playing for Finland" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 38%"></div></div>
         <div class="cap"><span class="t">Finland</span><span class="tags">51 caps<i>/</i>EURO 2020<i>/</i>2014 – 2026</span></div>
       </a>
     </div>
@@ -336,7 +343,7 @@ p, h1, h2, h3 { margin: 0; }
   </section>
 
   <section class="cta wrap" aria-labelledby="cta-title">
-    <div class="ph ph--dusk" role="img" aria-label="Placeholder for full-width atmospheric photo"><span class="ph-note">Photo · Atmosphere, full width</span></div>
+    <div class="ph photo cta-photo"><img src="images/photos/crouch.jpg" alt="Nikolai Alho crouching on a concrete floor, seen from above" width="2000" height="1125" loading="lazy" decoding="async"></div>
     <div class="cta-inner">
       <h2 id="cta-title">Let’s make something good together</h2>
       <a class="pill" href="#contact">Get in touch</a>
@@ -363,7 +370,6 @@ p, h1, h2, h3 { margin: 0; }
   </div>
 </footer>
 
-<div class="preview" role="note">Preview · photos are placeholders</div>
 
 <script>
 (function () {
