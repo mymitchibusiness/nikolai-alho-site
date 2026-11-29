@@ -97,8 +97,16 @@ p, h1, h2, h3 { margin: 0; }
 .body-lg { font-size: clamp(1.25rem, 1.1rem + .45vw, 1.5rem); line-height: 1.35; letter-spacing: -.02em; display: grid; gap: 1.6rem; max-width: 46ch; }
 .facts { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-top: 2.5rem; font-size: 1rem; }
 .facts b { font-weight: 600; }
-.fan { position: relative; height: 240px; margin-top: 3rem; }
-.fan .ph { position: absolute; top: 20px; width: 70px; height: 190px; border-radius: 2px; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.fan { position: relative; height: 300px; margin-top: 3rem; }
+.fan .ph { position: absolute; top: 30px; left: 0; width: 150px; height: 200px; border-radius: 6px; background-size: cover; background-position: center; box-shadow: 0 14px 34px rgba(0,0,0,.16); transform-origin: 50% 100%; translate: var(--x) 0; rotate: var(--r); transition: translate .9s cubic-bezier(.2,.7,.2,1), rotate .9s cubic-bezier(.2,.7,.2,1), top .35s ease, box-shadow .35s ease; transition-delay: calc(var(--i) * 70ms); }
+.fan .ph::before { display: none; }
+.fx .fan:not(.in) .ph { translate: 105px 0; rotate: 0deg; }
+.fan.in:hover .ph { translate: calc(var(--x) * 1.45) 0; rotate: calc(var(--r) * 1.4); transition-delay: 0ms; }
+.fan.in .ph:hover { top: 8px; box-shadow: 0 22px 44px rgba(0,0,0,.24); z-index: 5; }
+@media (prefers-reduced-motion: no-preference) {
+  .fan.in .ph { animation: drift 6s ease-in-out infinite; animation-delay: calc(var(--i) * -1.5s); }
+  @keyframes drift { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+}
 @media (max-width: 860px) { .fan { display: none; } }
 .divider { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
@@ -231,10 +239,10 @@ p, h1, h2, h3 { margin: 0; }
       <div>
         <h2 class="lbl" id="about-lbl">Who I am</h2>
         <div class="fan" aria-hidden="true">
-          <div class="ph" style="background:url(images/photos/finland-sm.jpg) center/cover;left:40px;transform:rotate(-6deg) skewY(8deg)"></div>
-          <div class="ph" style="background:url(images/photos/profile-sm.jpg) 55% center/cover;left:70px;transform:rotate(-2deg) skewY(8deg)"></div>
-          <div class="ph" style="background:url(images/photos/asteras-sm.jpg) 45% center/cover;left:100px;transform:rotate(2deg) skewY(8deg)"></div>
-          <div class="ph" style="background:url(images/photos/crouch-sm.jpg) center/cover;left:130px;transform:rotate(6deg) skewY(8deg)"></div>
+          <div class="ph" style="--i:0;--x:0px;--r:-9deg;background-image:url(images/photos/finland-card.jpg)"></div>
+          <div class="ph" style="--i:1;--x:70px;--r:-3deg;background-image:url(images/photos/asteras-card.jpg)"></div>
+          <div class="ph" style="--i:2;--x:140px;--r:3deg;background-image:url(images/photos/profile-card.jpg)"></div>
+          <div class="ph" style="--i:3;--x:210px;--r:9deg;background-image:url(images/photos/crouch-card.jpg)"></div>
         </div>
       </div>
       <div>
@@ -498,7 +506,7 @@ p, h1, h2, h3 { margin: 0; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.lbl, .facts, .big-stat, .roles, .card, .cover, .hon-list li, .ct-main, .socials, .foot, .cta .pill').forEach(function (el, i) {
+    document.querySelectorAll('.fan, .lbl, .facts, .big-stat, .roles, .card, .cover, .hon-list li, .ct-main, .socials, .foot, .cta .pill').forEach(function (el, i) {
       el.classList.add('fade');
       if (el.classList.contains('cover') || el.classList.contains('card')) el.style.transitionDelay = ((i % 5) * 60) + 'ms';
       io.observe(el);
