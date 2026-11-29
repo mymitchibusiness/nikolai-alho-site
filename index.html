@@ -114,6 +114,10 @@ p, h1, h2, h3 { margin: 0; }
 @media (min-width: 1100px) { .covers { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2.5rem 1.25rem; } }
 .cover { min-width: 0; }
 .cover .ph { aspect-ratio: 1; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
+.logo-tile { aspect-ratio: 4 / 3; background: var(--soft); display: grid; place-items: center; padding: 12%; }
+.logo-tile img { max-width: 70%; max-height: 55%; width: auto; height: auto; object-fit: contain; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.card:hover .logo-tile img { transform: scale(1.05); }
 .cover .ph-note { top: auto; bottom: 10px; left: 10px; font-size: .6875rem; }
 .cover h3 { margin-top: .75rem; font-weight: 500; font-size: 1.0625rem; letter-spacing: -.02em; line-height: 1.25; }
 .cover p { color: var(--grey); font-size: .9375rem; }
@@ -286,16 +290,16 @@ p, h1, h2, h3 { margin: 0; }
       </div>
     </div>
     <div class="covers" aria-label="Selected songs">
-      <div class="cover"><div class="ph ph--warm" role="img" aria-label="Cover art placeholder: Hetkeksi by YOUNGHEARTED"><span class="ph-note">Cover art</span></div><h3>Hetkeksi</h3><p>YOUNGHEARTED</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--dusk" role="img" aria-label="Cover art placeholder: Hyvä näin by YOUNGHEARTED"><span class="ph-note">Cover art</span></div><h3>Hyvä näin</h3><p>YOUNGHEARTED</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph" role="img" aria-label="Cover art placeholder: Ikuisia lupauksia by Rekami"><span class="ph-note">Cover art</span></div><h3>Ikuisia lupauksia</h3><p>Rekami</p><span class="role">Producer</span></div>
-      <div class="cover"><div class="ph ph--stone" role="img" aria-label="Cover art placeholder: Hetkeks by sane"><span class="ph-note">Cover art</span></div><h3>Hetkeks</h3><p>sane</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--green" role="img" aria-label="Cover art placeholder: Mitä sä teet viel tääl by EBBE"><span class="ph-note">Cover art</span></div><h3>Mitä sä teet viel tääl</h3><p>EBBE</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--dusk" role="img" aria-label="Cover art placeholder: EI by Ina"><span class="ph-note">Cover art</span></div><h3>EI</h3><p>Ina</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--warm" role="img" aria-label="Cover art placeholder: Kaiken varalta by Ina"><span class="ph-note">Cover art</span></div><h3>Kaiken varalta</h3><p>Ina</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--stone" role="img" aria-label="Cover art placeholder: Oikein pieni by KARU"><span class="ph-note">Cover art</span></div><h3>Oikein pieni</h3><p>KARU</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph" role="img" aria-label="Cover art placeholder: Mun kaa by SINI YASEMIN"><span class="ph-note">Cover art</span></div><h3>Mun kaa</h3><p>SINI YASEMIN</p><span class="role">Producer · Songwriter</span></div>
-      <div class="cover"><div class="ph ph--green" role="img" aria-label="Cover art placeholder: Kavereita by SINI YASEMIN"><span class="ph-note">Cover art</span></div><h3>Kavereita</h3><p>SINI YASEMIN</p><span class="role">Producer · Songwriter</span></div>
+      <div class="cover"><img src="images/covers/2nen-mvp.jpg" alt="Cover art: MVP by 2NEN" width="800" height="800" loading="lazy" decoding="async"><h3>MVP</h3><p>2NEN</p><span class="role">Producer</span></div>
+      <div class="cover"><img src="images/covers/ebbe-mita-sa-teet-taal.jpg" alt="Cover art: Mitä sä teet viel tääl by EBBE" width="800" height="800" loading="lazy" decoding="async"><h3>Mitä sä teet viel tääl</h3><p>EBBE</p><span class="role">Songwriter · Producer</span></div>
+      <div class="cover"><img src="images/covers/ina-ei.jpg" alt="Cover art: EI by Ina" width="800" height="800" loading="lazy" decoding="async"><h3>EI</h3><p>Ina</p><span class="role">Songwriter · Producer</span></div>
+      <div class="cover"><img src="images/covers/jeremie-hyperventiloin.jpg" alt="Cover art: Hyperventiloin by Jeremie" width="800" height="800" loading="lazy" decoding="async"><h3>Hyperventiloin</h3><p>Jeremie</p><span class="role">Songwriter · Producer</span></div>
+      <div class="cover"><img src="images/covers/jodahe-edella.jpg" alt="Cover art: Edellä by Jodahe" width="800" height="800" loading="lazy" decoding="async"><h3>Edellä</h3><p>Jodahe</p><span class="role">Producer</span></div>
+      <div class="cover"><img src="images/covers/rekami-ikuisia-lupauksia.jpg" alt="Cover art: Ikuisia lupauksia by Rekami" width="800" height="800" loading="lazy" decoding="async"><h3>Ikuisia lupauksia</h3><p>Rekami</p><span class="role">Producer</span></div>
+      <div class="cover"><img src="images/covers/sane-hetkeks.jpg" alt="Cover art: Hetkeks by sane" width="800" height="800" loading="lazy" decoding="async"><h3>Hetkeks</h3><p>sane</p><span class="role">Songwriter · Producer</span></div>
+      <div class="cover"><img src="images/covers/sini-yasemin-kavereita.jpg" alt="Cover art: Kavereita by SINI YASEMIN" width="800" height="800" loading="lazy" decoding="async"><h3>Kavereita</h3><p>SINI YASEMIN</p><span class="role">Producer</span></div>
+      <div class="cover"><img src="images/covers/younghearted-hetkeksi.jpg" alt="Cover art: Hetkeksi by YOUNGHEARTED" width="800" height="800" loading="lazy" decoding="async"><h3>Hetkeksi</h3><p>YOUNGHEARTED</p><span class="role">Producer</span></div>
+      <div class="cover"><img src="images/covers/karu-oikein-pieni.jpg" alt="Cover art: Oikein pieni by KARU" width="800" height="800" loading="lazy" decoding="async"><h3>Oikein pieni</h3><p>KARU</p><span class="role">Producer</span></div>
     </div>
     <div class="row2 sub">
       <h3 class="lbl">Beyond music</h3>
@@ -312,18 +316,18 @@ p, h1, h2, h3 { margin: 0; }
       <p class="pillar-intro">I’m interested in building things from the ground up. Bringing ideas to life, learning through the process and exploring what comes next.</p>
     </div>
     <div class="grid3">
-      <a class="card" href="#business">
-        <div class="frame"><div class="ph ph--stone" role="img" aria-label="Placeholder: 325 Media project photo"><span class="ph-note">Photo · 325 Media</span></div></div>
+      <a class="card" href="https://www.325media.net" target="_blank" rel="noopener">
+        <div class="frame logo-tile"><img src="images/logos/325-media.png" alt="325 Media logo" loading="lazy" decoding="async"></div>
         <div class="cap"><span class="t">325 Media</span><span class="tags">Co-founder<i>/</i>2014</span></div><p class="desc">An independent creative house combining music, photography, writing and production, co-founded with Jesse Joronen and Valtteri Moren.</p>
       </a>
-      <a class="card" href="#business">
-        <div class="frame"><div class="ph ph--warm" role="img" aria-label="Placeholder: MYMITCHI product or campaign photo"><span class="ph-note">Photo · MYMITCHI</span></div></div>
+      <a class="card" href="https://mymitchi.com" target="_blank" rel="noopener">
+        <div class="frame logo-tile"><img src="images/logos/mymitchi.png" alt="MYMITCHI logo" loading="lazy" decoding="async"></div>
         <div class="cap"><span class="t">MYMITCHI</span><span class="tags">Role to confirm</span></div><p class="desc">Product photography, campaign imagery and brand presentation. Final description once your role is confirmed.</p>
       </a>
-      <a class="card dim" href="#business">
-        <div class="frame"><div class="ph" style="background:linear-gradient(170deg,#1b1b1b,#3a3a3a)" role="img" aria-label="Placeholder: REBYLT teaser image"><span class="ph-note">Photo · REBYLT teaser</span></div></div>
-        <div class="cap"><span class="t">REBYLT</span><span class="tags">Performance<i>/</i>In development</span></div><p class="desc">A performance and self-development concept about rebuilding yourself through discipline, growth and intentional action.</p>
-      </a>
+      <div class="card">
+        <div class="frame logo-tile"><img src="images/logos/good-motion.png" alt="GOOD MOTION logo" loading="lazy" decoding="async"></div>
+        <div class="cap"><span class="t">GOOD MOTION</span><span class="tags">Performance<i>/</i>In the making</span></div><p class="desc">A performance and self-development concept about growth through discipline and intentional action.</p>
+      </div>
     </div>
     <div class="row2 sub">
       <h3 class="lbl">Approach</h3>
