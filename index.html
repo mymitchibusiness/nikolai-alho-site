@@ -349,10 +349,9 @@ p, h1, h2, h3 { margin: 0; }
     <div class="ct-grid">
       <h2 class="lbl" id="ct-lbl">Contacts</h2>
       <div class="ct-main">
-        <span class="mail" id="mail">hello@nikolaialho.com</span>
-        <button class="copy" id="copy" type="button">Copy email · placeholder address</button>
+        <a class="mail" id="mail" href="mailto:nikolai@nikolaialho.com">nikolai@nikolaialho.com</a>
+        <button class="copy" id="copy" type="button">Copy email</button>
         <span style="margin-top:1rem">Helsinki, Finland</span>
-        <span class="tz">Eastern European Time (EET / EEST), same as Tallinn and Riga</span>
         <div class="socials">
           <a href="https://www.instagram.com/nikolaialho/" target="_blank" rel="noopener">Instagram</a><i>/</i>
           <a href="#contact">LinkedIn</a><i>/</i>
@@ -396,7 +395,7 @@ p, h1, h2, h3 { margin: 0; }
     var el = document.getElementById('mail');
     function sel() { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Selected'; }
     try { navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = 'Copied'; }, sel); } catch (e) { sel(); }
-    setTimeout(function () { btn.textContent = 'Copy email · placeholder address'; }, 2000);
+    setTimeout(function () { btn.textContent = 'Copy email'; }, 2000);
   });
 })();
 </script>
