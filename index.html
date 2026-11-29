@@ -136,9 +136,24 @@ p, h1, h2, h3 { margin: 0; }
 .hon-group h3 { font-size: .9375rem; font-weight: 500; color: var(--grey); margin-bottom: 1rem; letter-spacing: -.01em; }
 
 /* Pillar sections */
-.pillar { padding-top: clamp(4rem, 3rem + 5vw, 8rem); }
-.pillar-head { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: end; padding-bottom: clamp(2.5rem, 2rem + 3vw, 5rem); }
-@media (min-width: 860px) { .pillar-head { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+.pillar { padding-top: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); border-top: 1px solid var(--line); }
+#business { border-bottom: 1px solid var(--line); }
+.pillar-head { position: relative; display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: end; padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.5rem); padding-right: 3.5rem; cursor: pointer; }
+@media (min-width: 860px) { .pillar-head { grid-template-columns: 1fr 1fr; gap: 2rem; padding-right: 5rem; } }
+.toggle { all: unset; cursor: pointer; display: inline-block; }
+.toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.pm { position: absolute; right: 0; top: .4rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--soft); transition: background .3s, transform .45s cubic-bezier(.2,.7,.2,1); }
+@media (min-width: 860px) { .pm { width: 3.5rem; height: 3.5rem; top: .8rem; } }
+.pm::before, .pm::after { content: ""; position: absolute; left: 50%; top: 50%; width: 38%; height: 2px; background: var(--ink); transform: translate(-50%, -50%); border-radius: 2px; }
+.pm::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.pillar-head:hover .pm { background: var(--lime); }
+.pillar.open .pm { background: var(--lime); }
+.pillar.open .pm::after { transform: translate(-50%, -50%) rotate(0deg); }
+.panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .6s cubic-bezier(.2,.7,.2,1), visibility 0s linear .6s; }
+.panel-inner { min-height: 0; overflow: hidden; }
+.pillar.open .panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .6s cubic-bezier(.2,.7,.2,1), visibility 0s; }
+.pillar.open .panel-inner { padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
+@media (prefers-reduced-motion: reduce) { .panel, .pillar.open .panel, .pm, .pm::after { transition: none; } }
 .pillar-title { font-weight: 700; font-size: clamp(4rem, 1.5rem + 10vw, 11.5rem); letter-spacing: -.06em; line-height: .82; }
 .pillar-title sup { font-size: .14em; font-weight: 500; letter-spacing: -.01em; color: var(--grey); vertical-align: top; margin-left: .3em; position: relative; top: .7em; }
 .pillar-intro { font-size: clamp(1.25rem, 1.1rem + .45vw, 1.5rem); line-height: 1.35; letter-spacing: -.02em; max-width: 40ch; }
@@ -171,6 +186,14 @@ p, h1, h2, h3 { margin: 0; }
 
 /* Preview tag */
 .preview { position: fixed; z-index: 55; right: max(12px, calc(env(safe-area-inset-right, 0px) + 12px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); background: var(--ink); color: #fff; border-radius: 999px; padding: .45rem .85rem; font-size: .75rem; font-weight: 500; max-width: calc(100vw - 24px); }
+
+/* Scroll animations (only when JS runs and motion is allowed) */
+.pillar { scroll-margin-top: 70px; }
+.w { transition: color .25s linear; }
+.fx .w { color: #C9C9C9; }
+.fx .w.on { color: inherit; }
+.fx .fade { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.fx .fade.in { opacity: 1; transform: none; }
 </style>
 </head>
 <body>
@@ -209,7 +232,7 @@ p, h1, h2, h3 { margin: 0; }
         </div>
       </div>
       <div>
-        <div class="body-lg">
+        <div class="body-lg" data-words>
           <p>I’m a professional footballer from Helsinki. The game took me across Europe, to Finland’s first men’s EURO, and back home to HJK.</p>
           <p>Off the pitch, I make music and build companies with people I believe in. Same mindset, different arena.</p>
         </div>
@@ -223,14 +246,14 @@ p, h1, h2, h3 { margin: 0; }
     </div>
   </section>
 
-  <div class="wrap"><hr class="divider"></div>
-
   <!-- ===== SPORTS ===== -->
   <section class="pillar wrap" id="sports" aria-labelledby="sports-title">
-    <div class="pillar-head">
-      <h2 class="pillar-title" id="sports-title">Sports<sup>01</sup></h2>
-      <p class="pillar-intro">Football has shaped my life. From growing up at HJK to playing across Europe and representing Finland, the game has taught me lessons that go far beyond the pitch.</p>
+    <div class="pillar-head" data-toggle>
+      <h2 class="pillar-title"><button class="toggle" type="button" id="sports-title" aria-expanded="false" aria-controls="sports-panel">Sports<sup>01</sup></button></h2>
+      <p class="pillar-intro" data-words>Football has shaped my life. From growing up at HJK to playing across Europe and representing Finland, the game has taught me lessons that go far beyond the pitch.</p>
+      <span class="pm" aria-hidden="true"></span>
     </div>
+    <div class="panel" id="sports-panel" role="region" aria-labelledby="sports-title"><div class="panel-inner">
     <div class="grid">
       <a class="card" href="#sports">
         <div class="frame"><div class="ph photo"><img src="images/photos/asteras.jpg" alt="Nikolai Alho in the number 17 shirt for Asteras Tripolis" width="1400" height="933" loading="lazy" decoding="async"></div></div>
@@ -278,16 +301,17 @@ p, h1, h2, h3 { margin: 0; }
         </div>
       </div>
     </div>
+      </div></div>
   </section>
-
-  <div class="wrap" style="margin-top:clamp(4rem,3rem + 5vw,8rem)"><hr class="divider"></div>
 
   <!-- ===== CREATIVE ===== -->
   <section class="pillar wrap" id="creative" aria-labelledby="creative-title">
-    <div class="pillar-head">
-      <h2 class="pillar-title" id="creative-title">Creative<sup>02</sup></h2>
-      <p class="pillar-intro">Music was my first creative outlet. I started making music back in 2009 on YouTube, that led to releasing my own songs and then later on producing and songwriting for other artists. That curiosity now reaches into branding and visual storytelling.</p>
+    <div class="pillar-head" data-toggle>
+      <h2 class="pillar-title"><button class="toggle" type="button" id="creative-title" aria-expanded="false" aria-controls="creative-panel">Creative<sup>02</sup></button></h2>
+      <p class="pillar-intro" data-words>Music was my first creative outlet. I started making music back in 2009 on YouTube, that led to releasing my own songs and then later on producing and songwriting for other artists. That curiosity now reaches into branding and visual storytelling.</p>
+      <span class="pm" aria-hidden="true"></span>
     </div>
+    <div class="panel" id="creative-panel" role="region" aria-labelledby="creative-title"><div class="panel-inner">
     <div class="row2">
       <h3 class="lbl">Music</h3>
       <div>
@@ -309,18 +333,19 @@ p, h1, h2, h3 { margin: 0; }
     </div>
     <div class="row2 sub">
       <h3 class="lbl">Beyond music</h3>
-      <div class="body-lg"><p>Branding, visual identity and creative direction. Shaping how an idea looks and feels, so people recognise it before they read a word.</p></div>
+      <div class="body-lg" data-words><p>Branding, visual identity and creative direction. Shaping how an idea looks and feels, so people recognise it before they read a word.</p></div>
     </div>
+      </div></div>
   </section>
-
-  <div class="wrap" style="margin-top:clamp(4rem,3rem + 5vw,8rem)"><hr class="divider"></div>
 
   <!-- ===== BUSINESS ===== -->
   <section class="pillar wrap" id="business" aria-labelledby="business-title">
-    <div class="pillar-head">
-      <h2 class="pillar-title" id="business-title">Business<sup>03</sup></h2>
-      <p class="pillar-intro">Interested in building things from the ground up. Bringing ideas to life and exploring what comes next.</p>
+    <div class="pillar-head" data-toggle>
+      <h2 class="pillar-title"><button class="toggle" type="button" id="business-title" aria-expanded="false" aria-controls="business-panel">Business<sup>03</sup></button></h2>
+      <p class="pillar-intro" data-words>Interested in building things from the ground up. Bringing ideas to life and exploring what comes next.</p>
+      <span class="pm" aria-hidden="true"></span>
     </div>
+    <div class="panel" id="business-panel" role="region" aria-labelledby="business-title"><div class="panel-inner">
     <div class="grid3">
       <a class="card" href="https://www.325media.net" target="_blank" rel="noopener">
         <div class="frame logo-tile"><img width="800" height="764" src="images/logos/325-media.png" alt="325 Media logo" loading="lazy" decoding="async"></div>
@@ -337,14 +362,15 @@ p, h1, h2, h3 { margin: 0; }
     </div>
     <div class="row2 sub">
       <h3 class="lbl">Approach</h3>
-      <div class="body-lg"><p>Football taught me that nothing great is built alone. I love creating with people who care as much as I do, and building it together from the first idea up.</p></div>
+      <div class="body-lg" data-words><p>Football taught me that nothing great is built alone. I love creating with people who care as much as I do, and building it together from the first idea up.</p></div>
     </div>
+      </div></div>
   </section>
 
   <section class="cta wrap" aria-labelledby="cta-title">
     <div class="ph photo cta-photo"><img src="images/photos/crouch.jpg" alt="Nikolai Alho crouching on a concrete floor, seen from above" width="2000" height="1125" loading="lazy" decoding="async"></div>
     <div class="cta-inner">
-      <h2 id="cta-title">Let’s make something good together</h2>
+      <h2 id="cta-title" data-words>Let’s make something good together</h2>
       <a class="pill" href="#contact">Get in touch</a>
     </div>
   </section>
@@ -402,6 +428,76 @@ p, h1, h2, h3 { margin: 0; }
     try { navigator.clipboard.writeText(el.textContent).then(function () { btn.textContent = 'Copied'; }, sel); } catch (e) { sel(); }
     setTimeout(function () { btn.textContent = 'Copy email'; }, 2000);
   });
+
+  function setOpen(sec, open) {
+    sec.classList.toggle('open', open);
+    sec.querySelector('.toggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.querySelectorAll('[data-toggle]').forEach(function (head) {
+    head.addEventListener('click', function () { var sec = head.closest('.pillar'); setOpen(sec, !sec.classList.contains('open')); });
+  });
+  function openFromHash() {
+    var sec = location.hash && document.querySelector('.pillar' + location.hash);
+    if (sec) { setOpen(sec, true); sec.scrollIntoView(); }
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var sec = document.querySelector('.pillar' + a.getAttribute('href'));
+      if (sec) setOpen(sec, true);
+    });
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('fx');
+    // Word-by-word grey to black, linked to scroll
+    var groups = [];
+    document.querySelectorAll('[data-words]').forEach(function (root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = walker.nextNode())) if (n.nodeValue.trim()) nodes.push(n);
+      var words = [];
+      nodes.forEach(function (t) {
+        var frag = document.createDocumentFragment();
+        t.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part; frag.appendChild(sp); words.push(sp);
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+      groups.push({ el: root, words: words });
+    });
+    var ticking = false;
+    function paint() {
+      ticking = false;
+      var vh = window.innerHeight;
+      groups.forEach(function (g) {
+        var r = g.el.getBoundingClientRect();
+        if (!r.height) return;
+        var start = vh * 0.9, end = vh * 0.45;
+        var p = (start - r.top) / (start - end + r.height * 0.6);
+        p = Math.max(0, Math.min(1, p));
+        var k = Math.round(p * g.words.length);
+        for (var i = 0; i < g.words.length; i++) g.words[i].classList.toggle('on', i < k);
+      });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(paint); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    document.addEventListener('transitionend', req);
+    paint();
+    // Gentle fade-ups
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.lbl, .facts, .big-stat, .roles, .card, .cover, .hon-list li, .ct-main, .socials, .foot, .cta .pill').forEach(function (el, i) {
+      el.classList.add('fade');
+      if (el.classList.contains('cover') || el.classList.contains('card')) el.style.transitionDelay = ((i % 5) * 60) + 'ms';
+      io.observe(el);
+    });
+  }
 })();
 </script>
 </body>
