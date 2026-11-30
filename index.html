@@ -48,6 +48,10 @@ p, h1, h2, h3 { margin: 0; }
 .hero-photo::after, .cta-photo::after { content: ""; position: absolute; inset: 0; }
 .hero-photo::after { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 20%, rgba(0,0,0,0) 32%, rgba(0,0,0,.6) 100%); }
 .cta-photo::after { background: rgba(0,0,0,.38); }
+.credit { position: absolute; right: 10px; bottom: 8px; z-index: 2; font-size: .6875rem; font-weight: 500; letter-spacing: .01em; color: rgba(255,255,255,.85); text-shadow: 0 1px 6px rgba(0,0,0,.45); pointer-events: none; }
+.fan-credit { position: absolute; left: 0; bottom: 0; margin: 0; font-size: .75rem; color: var(--grey); }
+.sports-grid .cap { flex-direction: column; flex-wrap: nowrap; gap: .1rem; }
+.sports-grid .cap .tags { color: var(--grey); }
 .ph-note { position: absolute; left: 16px; top: 14px; z-index: 1; font-size: .75rem; font-weight: 500; opacity: .85; letter-spacing: 0; }
 
 /* Nav */
@@ -239,9 +243,10 @@ p, h1, h2, h3 { margin: 0; }
         <h2 class="lbl" id="about-lbl">Who I am</h2>
         <div class="fan" aria-hidden="true">
           <div class="ph" style="--i:0;--x:0px;--r:-9deg;background-image:url(images/photos/fan-rome.jpg)"></div>
-          <div class="ph" style="--i:1;--x:70px;--r:-3deg;background-image:url(images/photos/fan-hjk-training.jpg)"></div>
-          <div class="ph" style="--i:2;--x:140px;--r:3deg;background-image:url(images/photos/fan-hjk-celebration.jpg)"></div>
+          <div class="ph" style="--i:1;--x:70px;--r:-3deg;background-image:url(images/photos/fan-hjk.jpg)"></div>
+          <div class="ph" style="--i:2;--x:140px;--r:3deg;background-image:url(images/photos/fan-finland.jpg)"></div>
           <div class="ph" style="--i:3;--x:210px;--r:9deg;background-image:url(images/photos/fan-venice.jpg)"></div>
+          <p class="fan-credit">Football photos: Mira Lönnqvist</p>
         </div>
       </div>
       <div>
@@ -267,14 +272,18 @@ p, h1, h2, h3 { margin: 0; }
       <span class="pm" aria-hidden="true"></span>
     </div>
     <div class="panel" id="sports-panel" role="region" aria-labelledby="sports-title"><div class="panel-inner">
-    <div class="grid">
+    <div class="grid3 sports-grid">
       <a class="card" href="#sports">
-        <div class="frame"><div class="ph photo"><img src="images/photos/asteras.jpg" alt="Nikolai Alho in the number 17 shirt for Asteras Tripolis" width="1400" height="933" loading="lazy" decoding="async"></div></div>
-        <div class="cap"><span class="t">Asteras Tripolis</span><span class="tags">Greek Super League<i>/</i>2024 – 2026</span></div>
+        <div class="frame"><div class="ph photo"><img src="images/photos/hjk-card.jpg" alt="Nikolai Alho pointing during an HJK match" width="960" height="1200" loading="lazy" decoding="async"><span class="credit">Photo: Mira Lönnqvist</span></div></div>
+        <div class="cap"><span class="t">HJK Helsinki</span><span class="tags">Captain<i>/</i>Home club</span></div>
       </a>
       <a class="card" href="#sports">
-        <div class="frame"><div class="ph photo"><img src="images/photos/finland.jpg" alt="Nikolai Alho playing for Finland" width="800" height="1200" loading="lazy" decoding="async" style="object-position:50% 38%"></div></div>
+        <div class="frame"><div class="ph photo"><img src="images/photos/finland-card.jpg" alt="Nikolai Alho striking the ball for Finland" width="960" height="1200" loading="lazy" decoding="async"><span class="credit">Photo: Mira Lönnqvist</span></div></div>
         <div class="cap"><span class="t">Finland</span><span class="tags">51 caps<i>/</i>EURO 2020<i>/</i>2014 – 2026</span></div>
+      </a>
+      <a class="card" href="#sports">
+        <div class="frame"><div class="ph photo"><img src="images/photos/asteras-card.jpg" alt="Nikolai Alho in the number 17 shirt for Asteras Tripolis" width="960" height="1200" loading="lazy" decoding="async"></div></div>
+        <div class="cap"><span class="t">Asteras Tripolis</span><span class="tags">Greek Super League<i>/</i>2024 – 2026</span></div>
       </a>
     </div>
     <div class="row2 sub">
